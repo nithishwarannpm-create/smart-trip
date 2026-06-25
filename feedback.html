@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SmartTrip – Feedback</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"/>
+<style>
+:root{--emerald:#059669;--emerald-light:#d1fae5;--emerald-dark:#065f46;--emerald-mid:#10b981;--white:#fff;--grey:#f8faf9;--text:#1a2e23;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--grey);color:var(--text);}
+nav{background:var(--white);border-bottom:2px solid var(--emerald-light);position:sticky;top:0;z-index:999;box-shadow:0 2px 12px rgba(5,150,105,.08);}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--emerald-dark);font-weight:900;}
+.nav-brand span{color:var(--emerald-mid);}
+.navbar-nav .nav-link{color:var(--text)!important;font-weight:500;font-size:.9rem;padding:6px 14px!important;border-radius:20px;transition:.2s;}
+.navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{background:var(--emerald-light);color:var(--emerald-dark)!important;}
+.page-header{background:linear-gradient(135deg,var(--emerald-dark),var(--emerald));padding:50px 0 30px;color:#fff;}
+.page-title{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;}
+.section-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--emerald-dark);}
+.section-line{width:50px;height:4px;background:var(--emerald-mid);border-radius:2px;margin:8px 0 20px;}
+.card-em{background:#fff;border-radius:20px;padding:28px;box-shadow:0 4px 20px rgba(5,150,105,.1);border:1px solid var(--emerald-light);}
+.form-label{font-weight:500;font-size:.88rem;}
+.form-control,.form-select{border-radius:12px;border:1.5px solid #e2e8f0;padding:11px 14px;font-size:.9rem;transition:.2s;}
+.form-control:focus,.form-select:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(5,150,105,.12);}
+.btn-em{background:var(--emerald);color:#fff;border:none;border-radius:14px;padding:12px 28px;font-size:.95rem;font-weight:600;transition:.2s;cursor:pointer;}
+.btn-em:hover{background:var(--emerald-dark);color:#fff;transform:translateY(-2px);}
+.star-group{display:flex;gap:8px;font-size:2rem;cursor:pointer;}
+.star-group span{color:#e2e8f0;transition:.2s;user-select:none;}
+.star-group span:hover,.star-group span.active{color:#f59e0b;}
+.rating-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--emerald-light);}
+.rating-row:last-child{border-bottom:none;}
+.rating-label{font-size:.9rem;font-weight:500;min-width:160px;}
+.mini-stars{display:flex;gap:4px;font-size:1.3rem;cursor:pointer;}
+.mini-stars span{color:#e2e8f0;transition:.15s;}
+.mini-stars span.active,.mini-stars span:hover{color:#f59e0b;}
+.review-card{background:var(--grey);border-radius:16px;padding:18px 20px;margin-bottom:14px;border:1px solid var(--emerald-light);}
+.review-stars{color:#f59e0b;font-size:.95rem;}
+.reviewer-name{font-weight:700;color:var(--emerald-dark);}
+.reviewer-place{font-size:.82rem;color:var(--emerald-mid);}
+.emoji-pick{display:flex;gap:8px;flex-wrap:wrap;}
+.emoji-btn{background:#fff;border:2px solid var(--emerald-light);border-radius:12px;padding:8px 14px;font-size:1.4rem;cursor:pointer;transition:.2s;}
+.emoji-btn:hover,.emoji-btn.selected{border-color:var(--emerald);background:var(--emerald-light);transform:scale(1.1);}
+.success-banner{background:linear-gradient(135deg,var(--emerald-dark),var(--emerald));color:#fff;border-radius:18px;padding:28px;text-align:center;display:none;}
+.success-banner .big-icon{font-size:3rem;}
+footer{background:var(--emerald-dark);color:rgba(255,255,255,.8);padding:24px 0;text-align:center;margin-top:60px;}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;font-weight:900;}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand nav-brand" href="index.html">Smart<span>Trip</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <i class="bi bi-list fs-4" style="color:var(--emerald)"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Places</a></li>
+        <li class="nav-item"><a class="nav-link" href="map.html">Map</a></li>
+        <li class="nav-item"><a class="nav-link" href="travel-plan.html">Travel Plan</a></li>
+        <li class="nav-item"><a class="nav-link" href="budget.html">Budget</a></li>
+        <li class="nav-item"><a class="nav-link" href="packing.html">Packing</a></li>
+        <li class="nav-item"><a class="nav-link" href="food.html">Food</a></li>
+        <li class="nav-item"><a class="nav-link active" href="feedback.html">Feedback</a></li>
+        <li class="nav-item ms-2"><a class="btn btn-em" href="registration.html">Register</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-title"><i class="bi bi-star me-3"></i>Share Your Experience</h1>
+    <p style="opacity:.85">Your feedback makes SmartTrip better for every traveler.</p>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <!-- FORM -->
+      <div class="col-lg-7">
+        <div class="card-em" id="feedbackForm">
+          <div class="section-title">Submit Feedback</div>
+          <div class="section-line"></div>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label">Your Name</label>
+              <input class="form-control" id="fbName" placeholder="Full name"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Email</label>
+              <input class="form-control" id="fbEmail" type="email" placeholder="your@email.com"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Destination Visited</label>
+              <select class="form-select" id="fbDest">
+                <option>Goa</option><option>Kerala</option><option>Rajasthan</option><option>Manali</option><option>Varanasi</option><option>Mumbai</option><option>Delhi</option><option>Agra</option>
+              </select>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Trip Type</label>
+              <select class="form-select">
+                <option>Solo</option><option>Couple</option><option>Family</option><option>Friends</option><option>Business</option>
+              </select>
+            </div>
+
+            <!-- OVERALL RATING -->
+            <div class="col-12">
+              <label class="form-label">Overall Rating</label>
+              <div class="star-group" id="mainStars">
+                <span onclick="setMainStar(1)" id="ms1">★</span>
+                <span onclick="setMainStar(2)" id="ms2">★</span>
+                <span onclick="setMainStar(3)" id="ms3">★</span>
+                <span onclick="setMainStar(4)" id="ms4">★</span>
+                <span onclick="setMainStar(5)" id="ms5">★</span>
+              </div>
+              <small id="starLabel" style="color:var(--emerald-dark);font-weight:600;font-size:.82rem"></small>
+            </div>
+
+            <!-- CATEGORY RATINGS -->
+            <div class="col-12">
+              <label class="form-label mb-3">Category Ratings</label>
+              <div id="catRatings">
+                <div class="rating-row">
+                  <span class="rating-label">🏨 Accommodation</span>
+                  <div class="mini-stars" id="cr0">
+                    <span onclick="setCatStar(0,1)" id="cr0_1">★</span><span onclick="setCatStar(0,2)" id="cr0_2">★</span><span onclick="setCatStar(0,3)" id="cr0_3">★</span><span onclick="setCatStar(0,4)" id="cr0_4">★</span><span onclick="setCatStar(0,5)" id="cr0_5">★</span>
+                  </div>
+                </div>
+                <div class="rating-row">
+                  <span class="rating-label">🍜 Food & Dining</span>
+                  <div class="mini-stars" id="cr1">
+                    <span onclick="setCatStar(1,1)" id="cr1_1">★</span><span onclick="setCatStar(1,2)" id="cr1_2">★</span><span onclick="setCatStar(1,3)" id="cr1_3">★</span><span onclick="setCatStar(1,4)" id="cr1_4">★</span><span onclick="setCatStar(1,5)" id="cr1_5">★</span>
+                  </div>
+                </div>
+                <div class="rating-row">
+                  <span class="rating-label">🚌 Transport</span>
+                  <div class="mini-stars" id="cr2">
+                    <span onclick="setCatStar(2,1)" id="cr2_1">★</span><span onclick="setCatStar(2,2)" id="cr2_2">★</span><span onclick="setCatStar(2,3)" id="cr2_3">★</span><span onclick="setCatStar(2,4)" id="cr2_4">★</span><span onclick="setCatStar(2,5)" id="cr2_5">★</span>
+                  </div>
+                </div>
+                <div class="rating-row">
+                  <span class="rating-label">🗺️ SmartTrip App</span>
+                  <div class="mini-stars" id="cr3">
+                    <span onclick="setCatStar(3,1)" id="cr3_1">★</span><span onclick="setCatStar(3,2)" id="cr3_2">★</span><span onclick="setCatStar(3,3)" id="cr3_3">★</span><span onclick="setCatStar(3,4)" id="cr3_4">★</span><span onclick="setCatStar(3,5)" id="cr3_5">★</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MOOD -->
+            <div class="col-12">
+              <label class="form-label">How did this trip make you feel?</label>
+              <div class="emoji-pick" id="emojiPick">
+                <button class="emoji-btn" onclick="pickEmoji(this,'😍')">😍</button>
+                <button class="emoji-btn" onclick="pickEmoji(this,'🤩')">🤩</button>
+                <button class="emoji-btn" onclick="pickEmoji(this,'😊')">😊</button>
+                <button class="emoji-btn" onclick="pickEmoji(this,'😐')">😐</button>
+                <button class="emoji-btn" onclick="pickEmoji(this,'😞')">😞</button>
+                <button class="emoji-btn" onclick="pickEmoji(this,'🤔')">🤔</button>
+                <button class="emoji-btn" onclick="pickEmoji(this,'😴')">😴</button>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Your Review</label>
+              <textarea class="form-control" id="fbReview" rows="4" placeholder="Tell us about your experience — what did you love? What could be better?"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Would you recommend SmartTrip?</label>
+              <div class="d-flex gap-3">
+                <div class="form-check"><input class="form-check-input" type="radio" name="recommend" id="recYes" value="Yes" style="accent-color:var(--emerald)"/><label class="form-check-label" for="recYes">👍 Yes, definitely!</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="recommend" id="recMaybe" value="Maybe" style="accent-color:var(--emerald)"/><label class="form-check-label" for="recMaybe">🤷 Maybe</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="recommend" id="recNo" value="No" style="accent-color:var(--emerald)"/><label class="form-check-label" for="recNo">👎 Not really</label></div>
+              </div>
+            </div>
+            <div class="col-12">
+              <button class="btn-em w-100" onclick="submitFeedback()"><i class="bi bi-send me-2"></i>Submit Feedback</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="success-banner" id="successBanner">
+          <div class="big-icon">🎉</div>
+          <h3 style="font-family:'Playfair Display',serif;margin:12px 0 8px">Thank You!</h3>
+          <p style="opacity:.85">Your feedback has been submitted. It helps us build a better travel experience for everyone.</p>
+          <a href="index.html" class="btn mt-3" style="background:#fff;color:var(--emerald-dark);border-radius:20px;padding:10px 28px;font-weight:600">Back to Home</a>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div class="col-lg-5">
+        <div class="card-em mb-4" style="background:linear-gradient(135deg,var(--emerald-dark),var(--emerald));color:#fff;">
+          <div class="row g-3 text-center">
+            <div class="col-4"><div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900">4.8</div><div style="opacity:.8;font-size:.8rem">Overall</div><div style="color:#f59e0b;font-size:1.1rem">★★★★★</div></div>
+            <div class="col-4"><div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900">12K+</div><div style="opacity:.8;font-size:.8rem">Reviews</div></div>
+            <div class="col-4"><div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900">96%</div><div style="opacity:.8;font-size:.8rem">Recommend</div></div>
+          </div>
+          <div class="mt-4">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;opacity:.85;margin-bottom:4px"><span>★★★★★ Excellent</span><span>72%</span></div><div style="height:6px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden;margin-bottom:8px"><div style="height:100%;width:72%;background:#fff;border-radius:3px"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;opacity:.85;margin-bottom:4px"><span>★★★★ Good</span><span>19%</span></div><div style="height:6px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden;margin-bottom:8px"><div style="height:100%;width:19%;background:#fff;border-radius:3px"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;opacity:.85;margin-bottom:4px"><span>★★★ Average</span><span>6%</span></div><div style="height:6px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden;margin-bottom:8px"><div style="height:100%;width:6%;background:#fff;border-radius:3px"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;opacity:.85;margin-bottom:4px"><span>★★ Below Average</span><span>2%</span></div><div style="height:6px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden;margin-bottom:8px"><div style="height:100%;width:2%;background:#fff;border-radius:3px"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;opacity:.85;margin-bottom:4px"><span>★ Poor</span><span>1%</span></div><div style="height:6px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden"><div style="height:100%;width:1%;background:#fff;border-radius:3px"></div></div>
+          </div>
+        </div>
+
+        <div class="card-em">
+          <div class="section-title">Recent Reviews</div>
+          <div class="section-line"></div>
+          <div id="reviewsContainer"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="footer-brand">SmartTrip</div><div style="font-size:.78rem;color:rgba(255,255,255,.45);margin-top:6px">© 2025 SmartTrip. All rights reserved.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let mainStar=0;
+const catStars=[0,0,0,0];
+let selectedEmoji='';
+const starLabels=['','Poor','Fair','Good','Very Good','Excellent'];
+
+function setMainStar(n){
+  mainStar=n;
+  for(let i=1;i<=5;i++){const s=document.getElementById('ms'+i);s.className=i<=n?'active':'';}
+  document.getElementById('starLabel').textContent=starLabels[n]||'';
+}
+function setCatStar(cat,n){
+  catStars[cat]=n;
+  for(let i=1;i<=5;i++){const s=document.getElementById(`cr${cat}_${i}`);s.className=i<=n?'active':'';}
+}
+function pickEmoji(btn,emoji){
+  document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedEmoji=emoji;
+}
+function submitFeedback(){
+  const name=document.getElementById('fbName').value;
+  const review=document.getElementById('fbReview').value;
+  if(!name||!mainStar){alert('Please enter your name and overall rating.');return;}
+  document.getElementById('feedbackForm').style.display='none';
+  document.getElementById('successBanner').style.display='block';
+  // Add to reviews
+  const dest=document.getElementById('fbDest').value;
+  const stars='★'.repeat(mainStar)+'☆'.repeat(5-mainStar);
+  const rc=document.getElementById('reviewsContainer');
+  const newReview=`<div class="review-card">
+    <div class="d-flex justify-content-between align-items-start">
+      <div><div class="reviewer-name">${name} ${selectedEmoji}</div><div class="reviewer-place">${dest}</div></div>
+      <div class="review-stars">${stars}</div>
+    </div>
+    ${review?`<p style="font-size:.87rem;color:#555;margin-top:8px">${review}</p>`:''}
+    <div style="font-size:.75rem;color:#aaa;margin-top:6px">Just now</div>
+  </div>`;
+  rc.insertAdjacentHTML('afterbegin',newReview);
+}
+
+const sampleReviews=[
+  {name:'Priya S.',dest:'Goa',stars:5,text:'Absolutely magical trip! SmartTrip made planning so easy — the budget tool saved us ₹8000!',emoji:'😍',ago:'2 days ago'},
+  {name:'Rahul M.',dest:'Kerala',stars:5,text:'The backwaters houseboat experience was life-changing. Perfect itinerary from SmartTrip!',emoji:'🤩',ago:'5 days ago'},
+  {name:'Anita K.',dest:'Rajasthan',stars:4,text:'Jaipur was breathtaking. The packing list was spot on — reminded me to carry a light shawl!',emoji:'😊',ago:'1 week ago'},
+  {name:'Dev P.',dest:'Manali',stars:5,text:'Adventure of a lifetime! SmartTrip\'s budget tracker kept us on point throughout.',emoji:'🤩',ago:'2 weeks ago'},
+];
+const rc=document.getElementById('reviewsContainer');
+sampleReviews.forEach(r=>{
+  const stars='★'.repeat(r.stars)+'☆'.repeat(5-r.stars);
+  rc.innerHTML+=`<div class="review-card">
+    <div class="d-flex justify-content-between align-items-start">
+      <div><div class="reviewer-name">${r.name} ${r.emoji}</div><div class="reviewer-place">${r.dest}</div></div>
+      <div class="review-stars">${stars}</div>
+    </div>
+    <p style="font-size:.87rem;color:#555;margin-top:8px">${r.text}</p>
+    <div style="font-size:.75rem;color:#aaa;margin-top:6px">${r.ago}</div>
+  </div>`;
+});
+</script>
+</body>
+</html>

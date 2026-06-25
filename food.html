@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SmartTrip – Food Guide</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"/>
+<style>
+:root{--emerald:#059669;--emerald-light:#d1fae5;--emerald-dark:#065f46;--emerald-mid:#10b981;--white:#fff;--grey:#f8faf9;--text:#1a2e23;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--grey);color:var(--text);}
+nav{background:var(--white);border-bottom:2px solid var(--emerald-light);position:sticky;top:0;z-index:999;box-shadow:0 2px 12px rgba(5,150,105,.08);}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--emerald-dark);font-weight:900;}
+.nav-brand span{color:var(--emerald-mid);}
+.navbar-nav .nav-link{color:var(--text)!important;font-weight:500;font-size:.9rem;padding:6px 14px!important;border-radius:20px;transition:.2s;}
+.navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{background:var(--emerald-light);color:var(--emerald-dark)!important;}
+.page-header{background:linear-gradient(135deg,var(--emerald-dark),var(--emerald));padding:50px 0 30px;color:#fff;}
+.page-title{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;}
+.section-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--emerald-dark);}
+.section-line{width:50px;height:4px;background:var(--emerald-mid);border-radius:2px;margin:8px 0 20px;}
+.card-em{background:#fff;border-radius:20px;padding:24px;box-shadow:0 4px 20px rgba(5,150,105,.1);border:1px solid var(--emerald-light);}
+.form-control,.form-select{border-radius:12px;border:1.5px solid #e2e8f0;padding:11px 14px;font-size:.9rem;transition:.2s;}
+.form-control:focus,.form-select:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(5,150,105,.12);}
+.btn-em{background:var(--emerald);color:#fff;border:none;border-radius:14px;padding:12px 28px;font-size:.95rem;font-weight:600;transition:.2s;cursor:pointer;}
+.btn-em:hover{background:var(--emerald-dark);color:#fff;transform:translateY(-2px);}
+.food-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 20px rgba(5,150,105,.1);border:1px solid var(--emerald-light);transition:.3s;}
+.food-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(5,150,105,.18);}
+.food-emoji-wrap{height:120px;display:flex;align-items:center;justify-content:center;font-size:4rem;}
+.food-body{padding:16px;}
+.food-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--emerald-dark);}
+.food-city{color:var(--emerald-mid);font-size:.82rem;}
+.food-desc{font-size:.85rem;color:#555;margin:6px 0;}
+.spice-meter{display:flex;gap:3px;align-items:center;font-size:.78rem;color:#666;}
+.spice-dot{width:10px;height:10px;border-radius:50%;background:#e2e8f0;}
+.spice-dot.hot{background:#ef4444;}
+.badge-em{background:var(--emerald-light);color:var(--emerald-dark);font-size:.72rem;border-radius:10px;padding:2px 8px;font-weight:600;}
+.badge-veg{background:#dcfce7;color:#166534;font-size:.72rem;border-radius:10px;padding:2px 8px;font-weight:600;}
+.badge-nonveg{background:#fee2e2;color:#991b1b;font-size:.72rem;border-radius:10px;padding:2px 8px;font-weight:600;}
+.filter-btn{background:#fff;border:1.5px solid var(--emerald-light);border-radius:20px;padding:6px 18px;font-size:.85rem;font-weight:500;cursor:pointer;transition:.2s;}
+.filter-btn.active,.filter-btn:hover{background:var(--emerald);border-color:var(--emerald);color:#fff;}
+.restaurant-card{display:flex;gap:14px;align-items:flex-start;background:var(--grey);border-radius:14px;padding:14px 16px;margin-bottom:10px;border:1px solid var(--emerald-light);}
+.rest-icon{font-size:2rem;flex-shrink:0;}
+.price-dots{color:var(--emerald);font-weight:700;}
+footer{background:var(--emerald-dark);color:rgba(255,255,255,.8);padding:24px 0;text-align:center;margin-top:60px;}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;font-weight:900;}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand nav-brand" href="index.html">Smart<span>Trip</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <i class="bi bi-list fs-4" style="color:var(--emerald)"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Places</a></li>
+        <li class="nav-item"><a class="nav-link" href="map.html">Map</a></li>
+        <li class="nav-item"><a class="nav-link" href="travel-plan.html">Travel Plan</a></li>
+        <li class="nav-item"><a class="nav-link" href="budget.html">Budget</a></li>
+        <li class="nav-item"><a class="nav-link" href="packing.html">Packing</a></li>
+        <li class="nav-item"><a class="nav-link active" href="food.html">Food</a></li>
+        <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+        <li class="nav-item ms-2"><a class="btn btn-em" href="registration.html">Register</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-title"><i class="bi bi-egg-fried me-3"></i>Food Guide</h1>
+    <p style="opacity:.85">Discover must-try local dishes and the best places to eat across India.</p>
+  </div>
+</div>
+
+<section class="py-4">
+  <div class="container">
+    <!-- FILTERS -->
+    <div class="card-em mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+          <label class="form-label fw-500" style="font-size:.85rem">Destination</label>
+          <select class="form-select" id="cityFilter" onchange="filterFood()">
+            <option>All Cities</option><option>Goa</option><option>Kerala</option><option>Rajasthan</option><option>Delhi</option><option>Mumbai</option><option>Hyderabad</option>
+          </select>
+        </div>
+        <div class="col-md-9">
+          <label class="form-label fw-500" style="font-size:.85rem">Type</label>
+          <div class="d-flex flex-wrap gap-2" id="typeFilters">
+            <button class="filter-btn active" onclick="setType('All',this)">All</button>
+            <button class="filter-btn" onclick="setType('Veg',this)">🥦 Veg</button>
+            <button class="filter-btn" onclick="setType('Non-Veg',this)">🍖 Non-Veg</button>
+            <button class="filter-btn" onclick="setType('Street Food',this)">🛵 Street Food</button>
+            <button class="filter-btn" onclick="setType('Dessert',this)">🍮 Desserts</button>
+            <button class="filter-btn" onclick="setType('Seafood',this)">🦞 Seafood</button>
+            <button class="filter-btn" onclick="setType('Drinks',this)">🥤 Drinks</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4" id="foodGrid"></div>
+
+    <!-- RESTAURANT TIPS -->
+    <div class="row g-4 mt-2">
+      <div class="col-lg-6">
+        <div class="card-em">
+          <div class="section-title">🍽️ Top Restaurant Picks</div>
+          <div class="section-line"></div>
+          <div id="restList"></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card-em">
+          <div class="section-title">🧠 Food Safety Tips</div>
+          <div class="section-line"></div>
+          <div style="background:var(--grey);border-radius:12px;padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--emerald-mid)"><strong>Choose busy spots</strong> — High footfall means fresh food and regular turnover.</div>
+          <div style="background:var(--grey);border-radius:12px;padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--emerald-mid)"><strong>Eat cooked, avoid raw</strong> — Always prefer hot, freshly cooked items, especially street food.</div>
+          <div style="background:var(--grey);border-radius:12px;padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--emerald-mid)"><strong>Sealed water only</strong> — Always buy sealed mineral water bottles.</div>
+          <div style="background:var(--grey);border-radius:12px;padding:14px 16px;border-left:4px solid var(--emerald-mid)"><strong>Carry antacids</strong> — Spice levels vary; carry Eno or antacids as backup.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="footer-brand">SmartTrip</div><div style="font-size:.78rem;color:rgba(255,255,255,.45);margin-top:6px">© 2025 SmartTrip. All rights reserved.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const foods=[
+  {name:'Fish Curry & Rice',city:'Goa',type:'Seafood',emoji:'🍛',desc:'Freshly caught pomfret cooked in tangy Goan coconut gravy.',spice:3,veg:false,price:'₹250-400'},
+  {name:'Prawn Balchão',city:'Goa',type:'Seafood',emoji:'🦐',desc:'Bold spicy Goan prawn pickle with vinegar and Kashmiri chilies.',spice:5,veg:false,price:'₹300-500'},
+  {name:'Bebinca',city:'Goa',type:'Dessert',emoji:'🍰',desc:'Traditional Goan layered coconut dessert — rich and buttery.',spice:0,veg:true,price:'₹100-150'},
+  {name:'Kerala Sadya',city:'Kerala',type:'Veg',emoji:'🍃',desc:'Grand vegetarian feast served on banana leaf — 24+ dishes.',spice:2,veg:true,price:'₹200-350'},
+  {name:'Karimeen Pollichathu',city:'Kerala',type:'Seafood',emoji:'🐟',desc:'Pearl spot fish marinated and wrapped in banana leaf, grilled.',spice:3,veg:false,price:'₹350-600'},
+  {name:'Appam & Stew',city:'Kerala',type:'Veg',emoji:'🥣',desc:'Lacy rice hoppers with fragrant coconut milk vegetable stew.',spice:1,veg:true,price:'₹120-200'},
+  {name:'Dal Baati Churma',city:'Rajasthan',type:'Veg',emoji:'🫙',desc:'Baked wheat balls with spiced lentils and sweet crumbled wheat.',spice:2,veg:true,price:'₹150-280'},
+  {name:'Laal Maas',city:'Rajasthan',type:'Non-Veg',emoji:'🍖',desc:'Fiery red mutton curry with dried red chilies — iconic Rajasthani dish.',spice:5,veg:false,price:'₹400-700'},
+  {name:'Chaat',city:'Delhi',type:'Street Food',emoji:'🥗',desc:'Golgappa, aloo chaat, dahi bhalla — the ultimate street food paradise.',spice:3,veg:true,price:'₹30-80'},
+  {name:'Butter Chicken',city:'Delhi',type:'Non-Veg',emoji:'🍗',desc:'Creamy tomato-based curry — the dish that conquered the world.',spice:2,veg:false,price:'₹300-500'},
+  {name:'Vada Pav',city:'Mumbai',type:'Street Food',emoji:'🥙',desc:'Spiced potato fritter in a bun with chutneys — Mumbai\'s soul food.',spice:3,veg:true,price:'₹15-40'},
+  {name:'Hyderabadi Biryani',city:'Hyderabad',type:'Non-Veg',emoji:'🍚',desc:'Slow-cooked dum biryani with tender mutton and saffron-infused rice.',spice:3,veg:false,price:'₹300-600'},
+  {name:'Falooda',city:'Mumbai',type:'Drinks',emoji:'🥤',desc:'Rose milk with basil seeds, vermicelli and ice cream — iconic dessert drink.',spice:0,veg:true,price:'₹80-150'},
+  {name:'Gulab Jamun',city:'All Cities',type:'Dessert',emoji:'🟤',desc:'Soft milk-solid dumplings soaked in rose-flavored sugar syrup.',spice:0,veg:true,price:'₹50-100'},
+];
+const restaurants=[
+  {name:'Fisherman\'s Wharf',city:'Goa',emoji:'🐟',cuisine:'Seafood',price:'₹₹',rating:'4.7'},
+  {name:'The Grand Pavilion',city:'Kerala',emoji:'🌿',cuisine:'Traditional Kerala',price:'₹₹₹',rating:'4.8'},
+  {name:'Chokhi Dhani',city:'Rajasthan',emoji:'🎪',cuisine:'Rajasthani Thali',price:'₹₹',rating:'4.6'},
+  {name:'Karim\'s',city:'Delhi',emoji:'🍖',cuisine:'Mughlai',price:'₹',rating:'4.8'},
+  {name:'Trishna',city:'Mumbai',emoji:'🦞',cuisine:'Seafood & Coastal',price:'₹₹₹',rating:'4.7'},
+];
+let currentType='All';
+function setType(t,btn){
+  currentType=t;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filterFood();
+}
+function filterFood(){
+  const city=document.getElementById('cityFilter').value;
+  let list=foods.filter(f=>{
+    const cMatch=city==='All Cities'||f.city===city||f.city==='All Cities';
+    const tMatch=currentType==='All'||(currentType==='Veg'&&f.veg)||(currentType==='Non-Veg'&&!f.veg)||(currentType===f.type);
+    return cMatch&&tMatch;
+  });
+  const grid=document.getElementById('foodGrid');
+  grid.innerHTML=list.length?list.map(f=>{
+    const bgColors=['#ecfdf5','#f0fdf4','#d1fae5','#dcfce7','#f7fee7'];
+    const bg=bgColors[Math.floor(Math.random()*bgColors.length)];
+    const spiceDots=Array(5).fill(0).map((_,i)=>`<div class="spice-dot${i<f.spice?' hot':''}"></div>`).join('');
+    return `<div class="col-sm-6 col-lg-3"><div class="food-card">
+      <div class="food-emoji-wrap" style="background:${bg}">${f.emoji}</div>
+      <div class="food-body">
+        <div class="d-flex gap-1 flex-wrap mb-2">
+          <span class="${f.veg?'badge-veg':'badge-nonveg'}">${f.veg?'🥦 Veg':'🍖 Non-Veg'}</span>
+          <span class="badge-em">${f.type}</span>
+        </div>
+        <div class="food-name">${f.name}</div>
+        <div class="food-city"><i class="bi bi-geo-alt-fill me-1"></i>${f.city}</div>
+        <div class="food-desc">${f.desc}</div>
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <div class="spice-meter"><span style="margin-right:4px">🌶️</span>${spiceDots}</div>
+          <strong style="color:var(--emerald-dark);font-size:.85rem">${f.price}</strong>
+        </div>
+      </div>
+    </div></div>`;
+  }).join(''):`<div class="col-12 text-center py-4" style="color:#aaa">No dishes found for this filter.</div>`;
+
+  const restList=document.getElementById('restList');
+  restList.innerHTML=restaurants.filter(r=>city==='All Cities'||r.city===city).map(r=>`
+    <div class="restaurant-card">
+      <span class="rest-icon">${r.emoji}</span>
+      <div style="flex:1">
+        <strong style="color:var(--emerald-dark)">${r.name}</strong>
+        <div style="font-size:.82rem;color:#666">${r.cuisine} • ${r.city}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="price-dots">${r.price}</div>
+        <div style="font-size:.78rem;color:#f59e0b">★ ${r.rating}</div>
+      </div>
+    </div>`).join('')||'<div style="color:#aaa;text-align:center;padding:20px">Select a city to see recommendations.</div>';
+}
+filterFood();
+</script>
+</body>
+</html>

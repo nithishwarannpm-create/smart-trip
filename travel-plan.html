@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SmartTrip – Travel Plan</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"/>
+<style>
+:root{--emerald:#059669;--emerald-light:#d1fae5;--emerald-dark:#065f46;--emerald-mid:#10b981;--white:#fff;--grey:#f8faf9;--text:#1a2e23;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--grey);color:var(--text);}
+nav{background:var(--white);border-bottom:2px solid var(--emerald-light);position:sticky;top:0;z-index:999;box-shadow:0 2px 12px rgba(5,150,105,.08);}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--emerald-dark);font-weight:900;}
+.nav-brand span{color:var(--emerald-mid);}
+.navbar-nav .nav-link{color:var(--text)!important;font-weight:500;font-size:.9rem;padding:6px 14px!important;border-radius:20px;transition:.2s;}
+.navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{background:var(--emerald-light);color:var(--emerald-dark)!important;}
+.page-header{background:linear-gradient(135deg,var(--emerald-dark),var(--emerald));padding:50px 0 30px;color:#fff;}
+.page-title{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;}
+.section-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--emerald-dark);}
+.section-line{width:50px;height:4px;background:var(--emerald-mid);border-radius:2px;margin:8px 0 20px;}
+.card-em{background:#fff;border-radius:20px;padding:28px;box-shadow:0 4px 20px rgba(5,150,105,.1);border:1px solid var(--emerald-light);}
+.form-label{font-weight:500;font-size:.88rem;color:var(--text);}
+.form-control,.form-select{border-radius:12px;border:1.5px solid #e2e8f0;padding:12px 16px;font-size:.9rem;transition:.2s;}
+.form-control:focus,.form-select:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(5,150,105,.12);}
+.btn-em{background:var(--emerald);color:#fff;border:none;border-radius:14px;padding:12px 28px;font-size:.95rem;font-weight:600;transition:.2s;cursor:pointer;}
+.btn-em:hover{background:var(--emerald-dark);color:#fff;transform:translateY(-2px);}
+.btn-outline-em{background:transparent;color:var(--emerald);border:2px solid var(--emerald);border-radius:14px;padding:10px 24px;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s;}
+.btn-outline-em:hover{background:var(--emerald-light);}
+.timeline{position:relative;padding-left:30px;}
+.timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--emerald-light);}
+.tl-item{position:relative;margin-bottom:20px;}
+.tl-dot{position:absolute;left:-26px;top:4px;width:16px;height:16px;background:var(--emerald);border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--emerald);}
+.tl-card{background:var(--white);border-radius:14px;padding:16px 20px;border:1px solid var(--emerald-light);box-shadow:0 2px 10px rgba(5,150,105,.07);}
+.day-badge{background:var(--emerald);color:#fff;border-radius:20px;padding:3px 12px;font-size:.78rem;font-weight:600;display:inline-block;margin-bottom:6px;}
+.step-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--emerald);color:#fff;border-radius:50%;font-weight:700;font-size:.88rem;flex-shrink:0;}
+.tip-card{background:linear-gradient(135deg,var(--emerald-light),#ecfdf5);border-radius:14px;padding:16px 18px;border-left:4px solid var(--emerald-mid);}
+footer{background:var(--emerald-dark);color:rgba(255,255,255,.8);padding:24px 0;text-align:center;margin-top:60px;}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;font-weight:900;}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand nav-brand" href="index.html">Smart<span>Trip</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <i class="bi bi-list fs-4" style="color:var(--emerald)"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-compass me-1"></i>Places</a></li>
+        <li class="nav-item"><a class="nav-link" href="map.html"><i class="bi bi-map me-1"></i>Map</a></li>
+        <li class="nav-item"><a class="nav-link active" href="travel-plan.html"><i class="bi bi-journal-text me-1"></i>Travel Plan</a></li>
+        <li class="nav-item"><a class="nav-link" href="budget.html"><i class="bi bi-wallet2 me-1"></i>Budget</a></li>
+        <li class="nav-item"><a class="nav-link" href="packing.html"><i class="bi bi-bag me-1"></i>Packing</a></li>
+        <li class="nav-item"><a class="nav-link" href="food.html"><i class="bi bi-egg-fried me-1"></i>Food</a></li>
+        <li class="nav-item"><a class="nav-link" href="feedback.html"><i class="bi bi-star me-1"></i>Feedback</a></li>
+        <li class="nav-item ms-2"><a class="btn btn-em" href="registration.html">Register</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-title"><i class="bi bi-journal-text me-3"></i>Travel Planner</h1>
+    <p style="opacity:.85;font-size:1rem">Build a detailed, day-by-day itinerary for your dream trip.</p>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <!-- FORM -->
+      <div class="col-lg-5">
+        <div class="card-em">
+          <div class="section-title">Plan Details</div>
+          <div class="section-line"></div>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Trip Name</label>
+              <input class="form-control" id="tripName" placeholder="e.g. Golden Triangle Adventure"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">From</label>
+              <select class="form-select" id="fromCity">
+                <option>Delhi</option><option>Mumbai</option><option>Chennai</option><option>Kolkata</option><option>Bangalore</option>
+              </select>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Destination</label>
+              <select class="form-select" id="toCity">
+                <option>Goa</option><option>Jaipur</option><option>Kerala</option><option>Manali</option><option>Agra</option><option>Varanasi</option>
+              </select>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Start Date</label>
+              <input class="form-control" type="date" id="startDate"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Duration (days)</label>
+              <input class="form-control" type="number" id="duration" placeholder="5" min="1" max="30"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Travelers</label>
+              <input class="form-control" type="number" id="travelers" placeholder="2" min="1"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Travel Mode</label>
+              <select class="form-select" id="travelMode">
+                <option>✈️ Flight</option><option>🚂 Train</option><option>🚌 Bus</option><option>🚗 Car</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Interests</label>
+              <div class="d-flex flex-wrap gap-2" id="interestBtns">
+                <button class="btn btn-sm btn-outline-success rounded-pill" onclick="toggleInterest(this)">🏛️ Heritage</button>
+                <button class="btn btn-sm btn-outline-success rounded-pill active-int" onclick="toggleInterest(this)">🌿 Nature</button>
+                <button class="btn btn-sm btn-outline-success rounded-pill" onclick="toggleInterest(this)">🏖️ Beach</button>
+                <button class="btn btn-sm btn-outline-success rounded-pill active-int" onclick="toggleInterest(this)">🍜 Food</button>
+                <button class="btn btn-sm btn-outline-success rounded-pill" onclick="toggleInterest(this)">⛰️ Adventure</button>
+                <button class="btn btn-sm btn-outline-success rounded-pill" onclick="toggleInterest(this)">🎭 Culture</button>
+              </div>
+            </div>
+            <div class="col-12">
+              <button class="btn-em w-100" onclick="generatePlan()"><i class="bi bi-magic me-2"></i>Generate My Travel Plan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIPS -->
+        <div class="card-em mt-4">
+          <div class="section-title">Travel Tips</div>
+          <div class="section-line"></div>
+          <div class="tip-card mb-3"><i class="bi bi-lightbulb-fill me-2" style="color:var(--emerald)"></i><strong>Book Early</strong> — Flights and hotels booked 3-6 months ahead can save 40%.</div>
+          <div class="tip-card mb-3"><i class="bi bi-shield-check me-2" style="color:var(--emerald)"></i><strong>Travel Insurance</strong> — Always buy coverage before international trips.</div>
+          <div class="tip-card"><i class="bi bi-phone me-2" style="color:var(--emerald)"></i><strong>Offline Maps</strong> — Download Google Maps offline for areas with poor connectivity.</div>
+        </div>
+      </div>
+
+      <!-- ITINERARY -->
+      <div class="col-lg-7">
+        <div class="card-em">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="section-title">Your Itinerary</div>
+            <button class="btn-outline-em" onclick="printPlan()" style="font-size:.82rem;padding:6px 16px"><i class="bi bi-printer me-1"></i>Print</button>
+          </div>
+          <div class="section-line"></div>
+          <div id="itinerary">
+            <div style="text-align:center;color:#aaa;padding:40px 20px">
+              <i class="bi bi-map" style="font-size:3rem;color:var(--emerald-light)"></i>
+              <p class="mt-2">Fill in your trip details and click <strong>Generate</strong> to build your itinerary.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-em mt-4" id="quickLinks">
+          <div class="section-title">Next Steps</div>
+          <div class="section-line"></div>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <a href="budget.html" class="d-flex align-items-center gap-3 p-3 rounded-3 text-decoration-none" style="background:var(--grey);border:1px solid var(--emerald-light)">
+                <span style="font-size:1.8rem">💰</span><div><strong style="color:var(--emerald-dark)">Budget Planner</strong><div style="font-size:.8rem;color:#666">Estimate your trip costs</div></div>
+              </a>
+            </div>
+            <div class="col-sm-6">
+              <a href="packing.html" class="d-flex align-items-center gap-3 p-3 rounded-3 text-decoration-none" style="background:var(--grey);border:1px solid var(--emerald-light)">
+                <span style="font-size:1.8rem">🎒</span><div><strong style="color:var(--emerald-dark)">Packing Guide</strong><div style="font-size:.8rem;color:#666">Know what to pack</div></div>
+              </a>
+            </div>
+            <div class="col-sm-6">
+              <a href="food.html" class="d-flex align-items-center gap-3 p-3 rounded-3 text-decoration-none" style="background:var(--grey);border:1px solid var(--emerald-light)">
+                <span style="font-size:1.8rem">🍽️</span><div><strong style="color:var(--emerald-dark)">Food Guide</strong><div style="font-size:.8rem;color:#666">Local must-eats</div></div>
+              </a>
+            </div>
+            <div class="col-sm-6">
+              <a href="map.html" class="d-flex align-items-center gap-3 p-3 rounded-3 text-decoration-none" style="background:var(--grey);border:1px solid var(--emerald-light)">
+                <span style="font-size:1.8rem">🗺️</span><div><strong style="color:var(--emerald-dark)">Explore Map</strong><div style="font-size:.8rem;color:#666">Pinpoint your spots</div></div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="footer-brand">SmartTrip</div><div style="font-size:.78rem;color:rgba(255,255,255,.45);margin-top:6px">© 2025 SmartTrip. All rights reserved.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const plans={
+  Goa:[
+    ['Arrival & Beach Check-in','Arrive, check into beach resort, sunset at Baga Beach, welcome dinner at local shack.','🌅'],
+    ['North Goa Exploration','Visit Fort Aguada, Calangute Beach, Anjuna flea market, evening at Vagator cliffs.','🏰'],
+    ['Heritage & Old Goa','Basilica of Bom Jesus, Se Cathedral, Fontainhas Latin quarter walk, spice plantation.','⛪'],
+    ['Watersports Day','Parasailing, jet skiing, banana boat, dolphin spotting cruise, evening bonfire.','🤿'],
+    ['South Goa & Departure','Palolem Beach, Cotigao Wildlife Sanctuary, local markets, souvenir shopping, departure.','🌿'],
+  ],
+  Jaipur:[
+    ['Pink City Arrival','Check-in, City Palace tour, Jantar Mantar observatory, evening Hawa Mahal view.','🏰'],
+    ['Amber Fort Day','Amber Fort elephant ride, Jaigarh Fort, Nahargarh sunset, traditional Rajasthani dinner.','🐘'],
+    ['Bazaars & Culture','Johari Bazaar gems, block printing workshop, Albert Hall Museum, puppet show evening.','🎭'],
+    ['Day Trip: Pushkar','Brahma Temple, Pushkar Lake, camel fair grounds, back for rooftop dinner.','🐪'],
+    ['Chokhi Dhani & Departure','Chokhi Dhani cultural village, shopping at Bapu Bazaar, departure.','🎪'],
+  ],
+  Kerala:[
+    ['Kochi Arrival','Fort Kochi walk, Chinese fishing nets, Mattancherry Dutch Palace, evening Kathakali show.','🎭'],
+    ['Munnar Hills','Tea plantation tour, Eravikulam National Park, Mattupetty dam, viewpoint sunset.','🍃'],
+    ['Backwaters Houseboat','Board traditional houseboat at Alleppey, cruise through canals, overnight stay.','🚣'],
+    ['Thekkady Wildlife','Periyar Tiger Reserve boat cruise, spice garden, bamboo rafting, cultural show.','🐘'],
+    ['Kovalam Beach & Departure','Kovalam Beach sunrise, Vizhinjam lighthouse, seafood lunch, departure.','🌊'],
+  ],
+  default:[
+    ['Day 1: Arrival','Arrive at destination, check-in hotel, freshen up, explore local area, welcome dinner.','✈️'],
+    ['Day 2: Main Attractions','Visit top landmarks, guided city tour, local markets, cultural experience.','🏛️'],
+    ['Day 3: Nature & Outdoors','Day trip to natural attractions, scenic walks, photography spots.','🌿'],
+    ['Day 4: Food & Culture','Cooking class or food tour, museum visit, shopping for local crafts.','🍜'],
+    ['Day 5: Leisure & Departure','Morning leisurely walk, souvenir shopping, airport/station departure.','🎒'],
+  ]
+};
+function toggleInterest(btn){btn.classList.toggle('active-int');btn.classList.toggle('btn-outline-success');btn.classList.toggle('btn-success');}
+document.querySelectorAll('.active-int').forEach(b=>{b.classList.add('btn-success');b.classList.remove('btn-outline-success');});
+
+function generatePlan(){
+  const name=document.getElementById('tripName').value||'My Adventure';
+  const to=document.getElementById('toCity').value;
+  const from=document.getElementById('fromCity').value;
+  const days=parseInt(document.getElementById('duration').value)||5;
+  const travelers=document.getElementById('travelers').value||2;
+  const mode=document.getElementById('travelMode').value;
+  const key=Object.keys(plans).find(k=>to.toLowerCase().includes(k.toLowerCase()))||'default';
+  const dayPlans=plans[key];
+  let html=`<div class="mb-4 p-3 rounded-3" style="background:var(--emerald-light);border:1px solid var(--emerald)">
+    <strong style="color:var(--emerald-dark);font-size:1.1rem">${name}</strong>
+    <div style="font-size:.85rem;color:#444;margin-top:4px">${from} → ${to} &nbsp;|&nbsp; ${days} Days &nbsp;|&nbsp; ${travelers} Travelers &nbsp;|&nbsp; ${mode}</div>
+  </div>
+  <div class="timeline">`;
+  for(let i=0;i<Math.min(days,8);i++){
+    const d=dayPlans[i%dayPlans.length];
+    html+=`<div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+      <div class="day-badge">Day ${i+1}</div>
+      <div style="font-weight:700;color:var(--emerald-dark)">${d[2]} ${d[0]}</div>
+      <div style="font-size:.87rem;color:#555;margin-top:4px">${d[1]}</div>
+    </div></div>`;
+  }
+  html+='</div>';
+  document.getElementById('itinerary').innerHTML=html;
+}
+function printPlan(){window.print();}
+document.getElementById('startDate').valueAsDate=new Date();
+</script>
+</body>
+</html>
