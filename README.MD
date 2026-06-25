@@ -38,7 +38,7 @@ Smart-Trip/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/smart-trip.git
+git clone https://github.com/nithishwarannpm-create/smart-trip.git
 ```
 
 2. Open the project folder:
@@ -55,7 +55,7 @@ Add screenshots of your application here.
 
 ## 🌐 Live Demo
 
-https://yourusername.github.io/smart-trip/
+https://nithishwaraannpm-create.github.io/smart-trip/
 
 ## 🔮 Future Enhancements
 
@@ -78,8 +78,8 @@ This project is licensed under the MIT License.
 
 **Nithish Waran**
 
-* GitHub: https://github.com/yourusername
-* LinkedIn: https://linkedin.com/in/yourprofile
+* GitHub: https://github.com/nithishwarannpm-create
+* LinkedIn: https://linkedin.com/in/nithiswaran-r-7088273a1
 
 ---
 
